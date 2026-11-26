@@ -1,0 +1,41 @@
+STEP 1  calibration [3s]
+  20000 benign tenants need peak 144703 IPs -> pool size 160781 (ARmax 90%)
+  scale factor 0.1667 (paper: 120000 tenants, est. pool ~964686 IPs)
+
+      attacker  IPs held  allocs/account  share of pool held  requests in attack window  as % of pool
+        scaled        10              10             0.0062%                       7200          4.5%
+      unscaled        60              60             0.0373%                      43200         26.9%
+  paper (est.)        60              60             0.0062%                      43200          4.5%
+
+STEP 2  20 days simulated, attacker active from day 15 (each IP held 10m0s)
+
+  attacker     policy  accounts  adv allocs  unique IPs  unique yield  latent-conf hits  hit rate  poison rate  runtime
+  unscaled       fifo         1       43080       35424        82.23%              4379   10.165%        14.2%       8s
+  unscaled       fifo       100       43080       35318        81.98%              4333   10.058%        14.2%       8s
+  unscaled       fifo     10000       43080       35309        81.96%              4273    9.919%        14.2%       8s
+  unscaled     random         1       43080       34788        80.75%              4697   10.903%        14.6%      10s
+  unscaled     random       100       43080       34691        80.53%              4701   10.912%        14.5%      10s
+  unscaled     random     10000       43080       34810        80.80%              4720   10.956%        14.7%       9s
+  unscaled  segmented         1       43080         241         0.56%                 6    0.014%         0.0%      12s
+  unscaled  segmented       100       43080        8264        19.18%               343    0.796%         1.3%      12s
+  unscaled  segmented     10000       43080       10484        24.34%               362    0.840%         1.4%      12s
+  unscaled     tagged         1       43080         240         0.56%                14    0.032%         0.0%      10s
+  unscaled     tagged       100       43080       24216        56.21%              2171    5.039%         8.5%       7s
+  unscaled     tagged     10000       43080       24136        56.03%              2143    4.974%         8.5%       7s
+    scaled       fifo         1        7180        6953        96.84%               821   11.435%         2.7%       8s
+    scaled       fifo       100        7180        6930        96.52%               809   11.267%         2.6%       8s
+    scaled       fifo     10000        7180        6923        96.42%               828   11.532%         2.7%       8s
+    scaled     random         1        7180        6904        96.16%               924   12.869%         2.8%       9s
+    scaled     random       100        7180        6933        96.56%               936   13.036%         2.8%      10s
+    scaled     random     10000        7180        6886        95.91%               942   13.120%         2.8%       9s
+    scaled  segmented         1        7180          40         0.56%                 0    0.000%         0.0%      12s
+    scaled  segmented       100        7180        1499        20.88%                52    0.724%         0.2%      12s
+    scaled  segmented     10000        7180        4051        56.42%               129    1.797%         0.3%      12s
+    scaled     tagged         1        7180          40         0.56%                 1    0.014%         0.0%      10s
+    scaled     tagged       100        7180        6045        84.19%               508    7.075%         2.0%      10s
+    scaled     tagged     10000        7180        6013        83.75%               515    7.173%         2.0%      10s
+
+Columns: unique yield = new IPs seen / allocations; hit rate = allocations that were a new IP
+with someone else's leftover config; poison rate = benign allocations (after the attack starts)
+that received an IP the attacker had held. Compare the "scaled" rows with the paper; the
+"unscaled" rows show how much an oversized attacker distorts the same metrics.

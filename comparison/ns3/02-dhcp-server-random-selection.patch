@@ -1,0 +1,98 @@
+--- a/src/internet-apps/model/dhcp-server.cc
++++ b/src/internet-apps/model/dhcp-server.cc
+@@ -15,6 +15,7 @@
+ #include "dhcp-header.h"
+ 
+ #include "ns3/assert.h"
++#include "ns3/enum.h"
+ #include "ns3/ipv4-packet-info-tag.h"
+ #include "ns3/ipv4.h"
+ #include "ns3/log.h"
+@@ -78,13 +79,23 @@
+                                           "Address of default gateway",
+                                           Ipv4AddressValue(),
+                                           MakeIpv4AddressAccessor(&DhcpServer::m_gateway),
+-                                          MakeIpv4AddressChecker());
++                                          MakeIpv4AddressChecker())
++                            .AddAttribute(
++                                "AddressSelection",
++                                "How to pick an address for a client with no lease record.",
++                                EnumValue(FRESH_THEN_OLDEST),
++                                MakeEnumAccessor<AddressSelection>(&DhcpServer::m_selection),
++                                MakeEnumChecker(FRESH_THEN_OLDEST,
++                                                "FreshThenOldest",
++                                                RANDOM,
++                                                "Random"));
+     return tid;
+ }
+ 
+ DhcpServer::DhcpServer()
+ {
+     NS_LOG_FUNCTION(this);
++    m_selectionRng = CreateObject<UniformRandomVariable>();
+ }
+ 
+ DhcpServer::~DhcpServer()
+@@ -267,7 +278,28 @@
+     else
+     {
+         // No previous record of the client, we must find a suitable address and create a record.
+-        if (!m_availableAddresses.empty())
++        uint32_t nFresh = m_availableAddresses.size();
++        uint32_t nFree = nFresh + m_expiredAddresses.size();
++        if (m_selection == RANDOM && nFree > 0)
++        {
++            // uniform over every address that is free right now
++            uint32_t pick = m_selectionRng->GetInteger(0, nFree - 1);
++            if (pick < nFresh)
++            {
++                auto it = std::next(m_availableAddresses.begin(), pick);
++                offeredAddress = *it;
++                m_availableAddresses.erase(it);
++            }
++            else
++            {
++                auto it = std::next(m_expiredAddresses.begin(), pick - nFresh);
++                DhcpChaddr oldChaddr = *it;
++                m_expiredAddresses.erase(it);
++                offeredAddress = m_leasedAddresses[oldChaddr].first;
++                m_leasedAddresses.erase(oldChaddr);
++            }
++        }
++        else if (!m_availableAddresses.empty())
+         {
+             // use an address never used before (if there is one)
+             offeredAddress = m_availableAddresses.front();
+--- a/src/internet-apps/model/dhcp-server.h
++++ b/src/internet-apps/model/dhcp-server.h
+@@ -17,6 +17,7 @@
+ 
+ #include "ns3/application.h"
+ #include "ns3/ipv4-address.h"
++#include "ns3/random-variable-stream.h"
+ 
+ #include <limits>
+ #include <map>
+@@ -54,6 +55,13 @@
+      */
+     void AddStaticDhcpEntry(Address macAddr, Ipv4Address addr);
+ 
++    /// How SendOffer picks an address for a client it has no record of.
++    enum AddressSelection
++    {
++        FRESH_THEN_OLDEST, //!< stock: never-used addresses in order, then the longest-expired
++        RANDOM             //!< uniform over all free addresses (never used + expired)
++    };
++
+   protected:
+     void DoDispose() override;
+ 
+@@ -116,6 +124,8 @@
+     Time m_renew;                          //!< The renewal time for an address
+     Time m_rebind;                         //!< The rebinding time for an address
+     EventId m_expiredEvent;                //!< The Event to trigger TimerHandler
++    AddressSelection m_selection;          //!< Address selection policy
++    Ptr<UniformRandomVariable> m_selectionRng; //!< RNG for the RANDOM policy
+ };
+ 
+ } // namespace ns3

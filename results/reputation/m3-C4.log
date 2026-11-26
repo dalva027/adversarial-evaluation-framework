@@ -1,0 +1,133 @@
+Reputation-adversary experiment plan (grid=m3)
+  benign tenants:      6000  (scale vs paper: 0.0500)
+  attacker (scaled):   3 IPs held, 3 allocs/account (paper: 60, 60)
+  target utilisation:  90%   attack start: day 180   measure window: 30 days
+  output:              results/reputation/reputation-m3.jsonl
+  jobs:                60
+
+     #                                job  sim days
+     1  fifo               C4      seed=0       211
+     2  fifo               C4      seed=1       211
+     3  fifo               C4      seed=2       211
+     4  fifo               C4      seed=3       211
+     5  fifo               C4      seed=4       211
+     6  fifo               C4      seed=5       211
+     7  fifo               C4      seed=6       211
+     8  fifo               C4      seed=7       211
+     9  fifo               C4      seed=8       211
+    10  fifo               C4      seed=9       211
+    11  random             C4      seed=0       211
+    12  random             C4      seed=1       211
+    13  random             C4      seed=2       211
+    14  random             C4      seed=3       211
+    15  random             C4      seed=4       211
+    16  random             C4      seed=5       211
+    17  random             C4      seed=6       211
+    18  random             C4      seed=7       211
+    19  random             C4      seed=8       211
+    20  random             C4      seed=9       211
+    21  tagged             C4      seed=0       211
+    22  tagged             C4      seed=1       211
+    23  tagged             C4      seed=2       211
+    24  tagged             C4      seed=3       211
+    25  tagged             C4      seed=4       211
+    26  tagged             C4      seed=5       211
+    27  tagged             C4      seed=6       211
+    28  tagged             C4      seed=7       211
+    29  tagged             C4      seed=8       211
+    30  tagged             C4      seed=9       211
+    31  segmented          C4      seed=0       211
+    32  segmented          C4      seed=1       211
+    33  segmented          C4      seed=2       211
+    34  segmented          C4      seed=3       211
+    35  segmented          C4      seed=4       211
+    36  segmented          C4      seed=5       211
+    37  segmented          C4      seed=6       211
+    38  segmented          C4      seed=7       211
+    39  segmented          C4      seed=8       211
+    40  segmented          C4      seed=9       211
+    41  segrec-0.8-rel     C4      seed=0       211
+    42  segrec-0.8-rel     C4      seed=1       211
+    43  segrec-0.8-rel     C4      seed=2       211
+    44  segrec-0.8-rel     C4      seed=3       211
+    45  segrec-0.8-rel     C4      seed=4       211
+    46  segrec-0.8-rel     C4      seed=5       211
+    47  segrec-0.8-rel     C4      seed=6       211
+    48  segrec-0.8-rel     C4      seed=7       211
+    49  segrec-0.8-rel     C4      seed=8       211
+    50  segrec-0.8-rel     C4      seed=9       211
+    51  segrec-0.5-alloc   C4      seed=0       211
+    52  segrec-0.5-alloc   C4      seed=1       211
+    53  segrec-0.5-alloc   C4      seed=2       211
+    54  segrec-0.5-alloc   C4      seed=3       211
+    55  segrec-0.5-alloc   C4      seed=4       211
+    56  segrec-0.5-alloc   C4      seed=5       211
+    57  segrec-0.5-alloc   C4      seed=6       211
+    58  segrec-0.5-alloc   C4      seed=7       211
+    59  segrec-0.5-alloc   C4      seed=8       211
+    60  segrec-0.5-alloc   C4      seed=9       211
+
+  total simulated days: 12660
+  rough estimate: ~18m59s serial, ~1m11s on 16 workers (at 0.09s/sim-day; calibrate your own first)
+2026/11/23 17:48:52 calibration: 6000 tenants -> pool size 48285 (ARmax 90%)
+2026/11/23 17:49:15 [1/60] fifo               C4      seed=8 (24s elapsed)
+2026/11/23 17:49:16 [2/60] fifo               C4      seed=0 (24s elapsed)
+2026/11/23 17:49:16 [3/60] fifo               C4      seed=3 (25s elapsed)
+2026/11/23 17:49:16 [4/60] fifo               C4      seed=2 (25s elapsed)
+2026/11/23 17:49:16 [5/60] fifo               C4      seed=1 (25s elapsed)
+2026/11/23 17:49:16 [6/60] fifo               C4      seed=5 (25s elapsed)
+2026/11/23 17:49:16 [7/60] fifo               C4      seed=6 (25s elapsed)
+2026/11/23 17:49:17 [8/60] fifo               C4      seed=7 (25s elapsed)
+2026/11/23 17:49:17 [9/60] fifo               C4      seed=4 (25s elapsed)
+2026/11/23 17:49:17 [10/60] fifo               C4      seed=9 (25s elapsed)
+2026/11/23 17:49:18 [11/60] random             C4      seed=1 (26s elapsed)
+2026/11/23 17:49:18 [12/60] random             C4      seed=5 (26s elapsed)
+2026/11/23 17:49:18 [13/60] random             C4      seed=2 (26s elapsed)
+2026/11/23 17:49:18 [14/60] random             C4      seed=4 (26s elapsed)
+2026/11/23 17:49:18 [15/60] random             C4      seed=0 (26s elapsed)
+2026/11/23 17:49:18 [16/60] random             C4      seed=3 (27s elapsed)
+2026/11/23 17:49:41 [17/60] tagged             C4      seed=2 (49s elapsed)
+2026/11/23 17:49:41 [18/60] tagged             C4      seed=5 (49s elapsed)
+2026/11/23 17:49:41 [19/60] tagged             C4      seed=3 (49s elapsed)
+2026/11/23 17:49:41 [20/60] tagged             C4      seed=0 (49s elapsed)
+2026/11/23 17:49:41 [21/60] tagged             C4      seed=1 (49s elapsed)
+2026/11/23 17:49:41 [22/60] tagged             C4      seed=4 (50s elapsed)
+2026/11/23 17:49:42 [23/60] random             C4      seed=6 (50s elapsed)
+2026/11/23 17:49:42 [24/60] tagged             C4      seed=8 (51s elapsed)
+2026/11/23 17:49:43 [25/60] tagged             C4      seed=6 (51s elapsed)
+2026/11/23 17:49:43 [26/60] tagged             C4      seed=7 (51s elapsed)
+2026/11/23 17:49:43 [27/60] tagged             C4      seed=9 (51s elapsed)
+2026/11/23 17:49:43 [28/60] random             C4      seed=7 (51s elapsed)
+2026/11/23 17:49:43 [29/60] random             C4      seed=8 (52s elapsed)
+2026/11/23 17:49:44 [30/60] random             C4      seed=9 (52s elapsed)
+2026/11/23 17:49:55 [31/60] segmented          C4      seed=0 (1m3s elapsed)
+2026/11/23 17:49:57 [32/60] segmented          C4      seed=1 (1m5s elapsed)
+2026/11/23 17:50:18 [33/60] segmented          C4      seed=2 (1m26s elapsed)
+2026/11/23 17:50:18 [34/60] segmented          C4      seed=3 (1m26s elapsed)
+2026/11/23 17:50:19 [35/60] segrec-0.8-rel     C4      seed=0 (1m27s elapsed)
+2026/11/23 17:50:19 [36/60] segrec-0.8-rel     C4      seed=2 (1m27s elapsed)
+2026/11/23 17:50:19 [37/60] segmented          C4      seed=8 (1m28s elapsed)
+2026/11/23 17:50:20 [38/60] segmented          C4      seed=4 (1m28s elapsed)
+2026/11/23 17:50:20 [39/60] segmented          C4      seed=5 (1m28s elapsed)
+2026/11/23 17:50:20 [40/60] segmented          C4      seed=6 (1m28s elapsed)
+2026/11/23 17:50:20 [41/60] segrec-0.8-rel     C4      seed=3 (1m28s elapsed)
+2026/11/23 17:50:21 [42/60] segrec-0.8-rel     C4      seed=1 (1m29s elapsed)
+2026/11/23 17:50:21 [43/60] segmented          C4      seed=7 (1m30s elapsed)
+2026/11/23 17:50:21 [44/60] segrec-0.8-rel     C4      seed=4 (1m30s elapsed)
+2026/11/23 17:50:21 [45/60] segrec-0.8-rel     C4      seed=5 (1m30s elapsed)
+2026/11/23 17:50:23 [46/60] segmented          C4      seed=9 (1m31s elapsed)
+2026/11/23 17:50:32 [47/60] segrec-0.8-rel     C4      seed=6 (1m40s elapsed)
+2026/11/23 17:50:34 [48/60] segrec-0.8-rel     C4      seed=7 (1m42s elapsed)
+2026/11/23 17:50:49 [49/60] segrec-0.8-rel     C4      seed=8 (1m57s elapsed)
+2026/11/23 17:50:49 [50/60] segrec-0.5-alloc   C4      seed=0 (1m57s elapsed)
+2026/11/23 17:50:51 [51/60] segrec-0.5-alloc   C4      seed=1 (1m59s elapsed)
+2026/11/23 17:50:51 [52/60] segrec-0.5-alloc   C4      seed=2 (2m0s elapsed)
+2026/11/23 17:50:51 [53/60] segrec-0.5-alloc   C4      seed=3 (2m0s elapsed)
+2026/11/23 17:50:52 [54/60] segrec-0.8-rel     C4      seed=9 (2m0s elapsed)
+2026/11/23 17:50:52 [55/60] segrec-0.5-alloc   C4      seed=8 (2m0s elapsed)
+2026/11/23 17:50:52 [56/60] segrec-0.5-alloc   C4      seed=4 (2m0s elapsed)
+2026/11/23 17:50:52 [57/60] segrec-0.5-alloc   C4      seed=6 (2m1s elapsed)
+2026/11/23 17:50:52 [58/60] segrec-0.5-alloc   C4      seed=5 (2m1s elapsed)
+2026/11/23 17:50:53 [59/60] segrec-0.5-alloc   C4      seed=7 (2m1s elapsed)
+2026/11/23 17:50:54 [60/60] segrec-0.5-alloc   C4      seed=9 (2m2s elapsed)
+2026/11/23 17:50:54 wrote results\reputation\reputation-m3-only-C4.jsonl

@@ -1,0 +1,11 @@
+--- a/src/internet-apps/model/dhcp-server.cc
++++ b/src/internet-apps/model/dhcp-server.cc
+@@ -183,7 +183,7 @@
+     NS_LOG_FUNCTION(this);
+ 
+     // Set up timeout events and release of unsolicited addresses from the list
+-    for (auto [k, v] : m_leasedAddresses)
++    for (auto& [k, v] : m_leasedAddresses)
+     {
+         // update the address state
+         if (v.second != PERMANENT_LEASE && v.second != 0)

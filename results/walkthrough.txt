@@ -1,0 +1,24 @@
+STEP 1  calibration: 5000 benign tenants need peak 35784 IPs -> pool size 39760 (90% target utilisation) [0s]
+
+STEP 2  20 days simulated, adversary active from day 15 (60 IPs held 10 min each)
+
+     policy  adv accts  adv allocs  unique IPs  latent-conf hits  hit rate  avg prev owners  benign got adv IP  runtime
+       fifo          1       43080       20687              2681    6.223%                1              42.0%       1s
+       fifo        100       43080       20760              2599    6.033%                1              41.8%       1s
+     random          1       43080       20200              2734    6.346%                0              42.2%       1s
+     random        100       43080       20261              2752    6.388%                0              42.7%       1s
+  segmented          1       43080         240                 7    0.016%                0               0.0%       2s
+  segmented        100       43080        6050               374    0.868%                0               8.1%       2s
+     tagged          1       43080         240                18    0.042%                1               0.0%       1s
+     tagged        100       43080       14409              1410    3.273%                1              24.0%       1s
+
+STEP 3  hourly stats, random pool / 1 account, around adversary start:
+   hour  free IPs  allocs/hr  conf hits/hr  adv new uniques/hr
+    357      5660       1466           322                   -
+    358      5164       1521           303                   -
+    359      4806       1480           337                   -
+    360      4712       1343           258                   -
+    361      4663       1595           355                 354
+    362      4783       1550           320                 324
+    363      5075       1475           316                 296
+    364      5489       1394           283                 284

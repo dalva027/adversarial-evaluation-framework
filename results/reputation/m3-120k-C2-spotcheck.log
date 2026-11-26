@@ -1,0 +1,25 @@
+Reputation-adversary experiment plan (grid=m3)
+  benign tenants:      120000  (scale vs paper: 1.0000)
+  attacker (scaled):   60 IPs held, 60 allocs/account (paper: 60, 60)
+  target utilisation:  90%   attack start: day 180   measure window: 30 days
+  output:              C:/Users/Damian/AppData/Local/Temp/claude/0d171d2fa813b711/e3ce14fd-6333-4dfb-b531-eb7f9606df78/scratchpad/scale120k/reputation-m3.jsonl
+  jobs:                6
+
+    #                                job  sim days
+    1  fifo               C2      seed=0       210
+    2  random             C2      seed=0       210
+    3  tagged             C2      seed=0       210
+    4  segmented          C2      seed=0       210
+    5  segrec-0.8-rel     C2      seed=0       210
+    6  segrec-0.5-alloc   C2      seed=0       210
+
+  total simulated days: 1260
+  rough estimate: ~1m53s serial, ~18s on 6 workers (at 0.09s/sim-day; calibrate your own first)
+2026/11/23 17:52:40 calibration: 120000 tenants -> pool size 964107 (ARmax 90%)
+2026/11/23 18:01:39 [1/6] fifo               C2      seed=0 (8m59s elapsed)
+2026/11/23 18:02:35 [2/6] random             C2      seed=0 (9m54s elapsed)
+2026/11/23 18:03:21 [3/6] tagged             C2      seed=0 (10m41s elapsed)
+2026/11/23 18:09:08 [4/6] segrec-0.5-alloc   C2      seed=0 (16m28s elapsed)
+2026/11/23 18:09:42 [5/6] segrec-0.8-rel     C2      seed=0 (17m1s elapsed)
+2026/11/23 18:10:11 [6/6] segmented          C2      seed=0 (17m31s elapsed)
+2026/11/23 18:10:11 wrote C:\Users\Damian\AppData\Local\Temp\claude\0d171d2fa813b711\e3ce14fd-6333-4dfb-b531-eb7f9606df78\scratchpad\scale120k\reputation-m3-only-C2.jsonl

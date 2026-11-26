@@ -1,0 +1,20 @@
+Pool: 2000 hosts (one VM each). Benign: pool pre-filled to 60%, then Poisson arrivals every 12.00 s on average until hour 24, each held 1 h + Exp(3 h).
+Attacker: 5 VMs alive at once, each held 600 s and re-requested on release, from hour 6 to hour 18.
+Wiring: arrivals=timer release=timer. Seeds 42..61.
+
+policy      runs adv_allocs       distinct         yield%        poison% wall_s/run  self-check
+FirstFit      20        360   335.4 +- 5.9    93.2 +- 1.6    10.8 +- 0.3       0.06  20/20 OK
+RoundRobin    20        360   335.4 +- 5.9    93.2 +- 1.6    10.8 +- 0.3       0.05  20/20 OK
+Random        20        360   322.2 +- 5.3    89.5 +- 1.5    12.6 +- 0.3       0.05  20/20 OK
+LRU           20        360  325.6 +- 11.8    90.4 +- 3.3    12.3 +- 0.5       0.05  20/20 OK
+LowestIndex   20        360    22.7 +- 4.8     6.3 +- 1.3     1.7 +- 0.4       0.09  20/20 OK
+Pool: 2000 hosts (one VM each). Benign: pool pre-filled to 60%, then Poisson arrivals every 12.00 s on average until hour 24, each held 1 h + Exp(3 h).
+Attacker: 20 VMs alive at once, each held 600 s and re-requested on release, from hour 6 to hour 18.
+Wiring: arrivals=timer release=timer. Seeds 42..61.
+
+policy      runs adv_allocs       distinct         yield%        poison% wall_s/run  self-check
+FirstFit      20       1440 1014.1 +- 55.7    70.4 +- 3.9    36.8 +- 2.5       0.07  20/20 OK
+RoundRobin    20       1440 1014.1 +- 55.7    70.4 +- 3.9    36.8 +- 2.5       0.05  20/20 OK
+Random        20       1440  951.9 +- 10.8    66.1 +- 0.8    38.4 +- 0.7       0.06  20/20 OK
+LRU           20       1440  985.9 +- 87.2    68.5 +- 6.1    38.9 +- 4.3       0.05  20/20 OK
+LowestIndex   20       1440   86.6 +- 10.5     6.0 +- 0.7     6.1 +- 0.7       0.10  20/20 OK

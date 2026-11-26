@@ -1,0 +1,10 @@
+variant                                                            | Vm 0 placed -> destroyed       | Vm 1 placed -> destroyed       |      sim end | events
+WARN  Your simulation termination time was set to 4.00 hours. Current time is 4.00 hours but the last time a Cloudlet has processed was 4.00 hours ago. If you think your simulation is taking to long to finish, maybe it's because you set a too long termination time and new events aren't arriving so far.
+A: vm.setLifeTime(600), no cloudlet                                | t=0.1 on host 0 -> t=14400.2   | t=900.1 on host 1 -> t=14400.2 |      14400.2 |     15
+B: vm.setLifeTime(600) + endless cloudlet, schedulingInterval=0    | t=0.1 on host 0 -> t=1000000000.1 | t=900.1 on host 1 -> t=1000000000.1 | 1000000900.1 |     22
+WARN  Your simulation termination time was set to 4.00 hours. Current time is 4.02 hours but the last time a Cloudlet has processed was 3.60 hours ago. If you think your simulation is taking to long to finish, maybe it's because you set a too long termination time and new events aren't arriving so far.
+C: vm.setLifeTime(600) + endless cloudlet, schedulingInterval=60   | t=0.1 on host 0 -> t=600.1     | t=900.1 on host 0 -> t=1500.1  |      14460.1 |     41
+WARN  Your simulation termination time was set to 4.00 hours. Current time is 4.00 hours but the last time a Cloudlet has processed was 3.58 hours ago. If you think your simulation is taking to long to finish, maybe it's because you set a too long termination time and new events aren't arriving so far.
+D: vm.setLifeTime(600) + cloudlet.setLifeTime(600)                 | t=0.1 on host 0 -> t=600.1     | t=900.1 on host 0 -> t=1500.1  |      14400.2 |     23
+WARN  Your simulation termination time was set to 4.00 hours. Current time is 4.00 hours but the last time a Cloudlet has processed was 4.00 hours ago. If you think your simulation is taking to long to finish, maybe it's because you set a too long termination time and new events aren't arriving so far.
+E: no lifetime; Timer entity calls vm.shutdown() after 600 s       | t=0.1 on host 0 -> t=600.1     | t=900.1 on host 0 -> t=1500.1  |      14400.2 |     17

@@ -1,0 +1,22 @@
+Pool: 2000 hosts (one VM each). Benign: pool pre-filled to 60%, then Poisson arrivals every 12.00 s on average until hour 24, each held 1 h + Exp(3 h).
+Attacker: 5 VMs alive at once, each held 600 s and re-requested on release, from hour 6 to hour 18.
+Wiring: arrivals=timer release=timer. Seed 42.
+
+policy           vms adv_allocs distinct yield% benign_after poisoned poison% reuse_med_min failed peak_% end_h    events  wall_s heap_MB  self-check
+FirstFit        8820        360      334   92.8         5418      583    10.8         155.6      0   61.9  45.5     57438    0.26      19  history=OK nonLruPicks=6478
+RoundRobin      8820        360      334   92.8         5418      583    10.8         155.6      0   61.9  45.5     57438    0.11      17  history=OK nonLruPicks=6478
+Random          8820        360      320   88.9         5418      656    12.1          93.8      0   61.9  45.5     57438    0.10      17  history=OK nonLruPicks=6817
+LRU             8820        360      350   97.2         5418      708    13.1         147.5      0   61.9  45.5     57438    0.07      17  history=OK nonLruPicks=0
+LowestIndex     8820        360       23    6.4         5418      104     1.9           0.4      0   61.9  45.5     57438    0.10      17  history=OK nonLruPicks=7582
+Pool: 2000 hosts (one VM each). Benign: pool pre-filled to 60%, then Poisson arrivals every 12.00 s on average until hour 24, each held 1 h + Exp(3 h).
+Attacker: 5 VMs alive at once, each held 600 s and re-requested on release, from hour 6 to hour 18.
+Wiring: arrivals=delay release=timer. Seed 42.
+
+policy           vms adv_allocs distinct yield% benign_after poisoned poison% reuse_med_min failed peak_% end_h    events  wall_s heap_MB  self-check
+RoundRobin      8820        360      334   92.8         5418      583    10.8         155.6      0   61.9  45.5     42982    0.34      19  history=OK
+Pool: 2000 hosts (one VM each). Benign: pool pre-filled to 60%, then Poisson arrivals every 12.00 s on average until hour 24, each held 1 h + Exp(3 h).
+Attacker: 5 VMs alive at once, each held 600 s and re-requested on release, from hour 6 to hour 18.
+Wiring: arrivals=timer release=lifetime. Seed 42.
+
+policy           vms adv_allocs distinct yield% benign_after poisoned poison% reuse_med_min failed peak_% end_h    events  wall_s heap_MB  self-check
+RoundRobin      8820        360      334   92.8         5418      582    10.7         155.6      0   61.9  45.5    113452    6.52      27  history=OK

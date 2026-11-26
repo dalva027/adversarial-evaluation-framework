@@ -1,0 +1,49 @@
+# clients = 50 x scale, pool = 16 x scale, simulated time fixed at 1800 s
+ip-reuse: policy=stock pool=16 lease=30.000s benignHold=300.000s attackerHold=5.000s attackerGap=84.000s simTime=1800.000s scale=1 RngRun=1
+  nodes on the LAN                      : 51 (1 server + 30 benign + 20 attacker identities)
+  benign leases                         : 30 (0 benign clients never got an address)
+  attacker leases                       : 14 (6 attacker identities never got an address)
+  attacker distinct addresses           : 9 of 16 in the pool
+  attacker unique yield (distinct/leases): 0.643
+  benign leases on attacker-held address: 14 of 30
+  client-side lease expiries            : 0
+  events executed                       : 85593
+  wall-clock setup / run / total (s)    : 0.007 / 0.044 / 0.051
+  peak RSS (MB)                         : 23.5
+  time(1): wall 0.06 s, max RSS 24568 KB
+ip-reuse: policy=stock pool=160 lease=30.000s benignHold=300.000s attackerHold=5.000s attackerGap=8.400s simTime=1800.000s scale=10 RngRun=1
+  nodes on the LAN                      : 501 (1 server + 300 benign + 200 attacker identities)
+  benign leases                         : 300 (0 benign clients never got an address)
+  attacker leases                       : 200 (0 attacker identities never got an address)
+  attacker distinct addresses           : 111 of 160 in the pool
+  attacker unique yield (distinct/leases): 0.555
+  benign leases on attacker-held address: 132 of 300
+  client-side lease expiries            : 0
+  events executed                       : 7387825
+  wall-clock setup / run / total (s)    : 0.027 / 2.917 / 2.944
+  peak RSS (MB)                         : 39.3
+  time(1): wall 2.95 s, max RSS 40668 KB
+ip-reuse: policy=stock pool=640 lease=30.000s benignHold=300.000s attackerHold=5.000s attackerGap=2.100s simTime=1800.000s scale=40 RngRun=1
+  nodes on the LAN                      : 2001 (1 server + 1200 benign + 800 attacker identities)
+  benign leases                         : 1200 (0 benign clients never got an address)
+  attacker leases                       : 800 (0 attacker identities never got an address)
+  attacker distinct addresses           : 431 of 640 in the pool
+  attacker unique yield (distinct/leases): 0.539
+  benign leases on attacker-held address: 499 of 1200
+  client-side lease expiries            : 0
+  events executed                       : 117896098
+  wall-clock setup / run / total (s)    : 0.094 / 47.251 / 47.346
+  peak RSS (MB)                         : 87.8
+  time(1): wall 47.39 s, max RSS 90172 KB
+ip-reuse: policy=stock pool=1600 lease=30.000s benignHold=300.000s attackerHold=5.000s attackerGap=0.840s simTime=1800.000s scale=100 RngRun=1
+  nodes on the LAN                      : 5001 (1 server + 3000 benign + 2000 attacker identities)
+  benign leases                         : 3000 (0 benign clients never got an address)
+  attacker leases                       : 2000 (0 attacker identities never got an address)
+  attacker distinct addresses           : 1109 of 1600 in the pool
+  attacker unique yield (distinct/leases): 0.554
+  benign leases on attacker-held address: 1322 of 3000
+  client-side lease expiries            : 0
+  events executed                       : 731712398
+  wall-clock setup / run / total (s)    : 0.239 / 336.770 / 337.009
+  peak RSS (MB)                         : 181.5
+  time(1): wall 337.04 s, max RSS 186164 KB
