@@ -90,6 +90,13 @@ func TestSegmentedRecentForgetsWarmup(t *testing.T) {
 		hold(rec, fr, 1, 3*types.Day)
 	}
 	approx(t, "recent after warm-up", rec.GetTenantIPTimer(fr, 1), 72*types.Hour, 0.001)
+	// Logged for the demo (go test -v): the score each policy gives the attacker.
+	scores := func(when string) {
+		hours := func(d types.Duration) float64 { return float64(d) / float64(types.Hour) }
+		t.Logf("%-28s Segmented %6.2f h | Segmented-Recent %6.2f h", when,
+			hours(life.GetTenantIPTimer(fl, 1)), hours(rec.GetTenantIPTimer(fr, 1)))
+	}
+	scores("after 10 x 3-day holds:")
 	short := func(n int) {
 		for i := 0; i < n; i++ {
 			hold(life, fl, 1, 10*types.Minute)
@@ -97,9 +104,11 @@ func TestSegmentedRecentForgetsWarmup(t *testing.T) {
 		}
 	}
 	short(20)
+	scores("after 20 x 10-min holds:")
 	approx(t, "lifetime after 20 short", life.GetTenantIPTimer(fl, 1), 24*types.Hour+7*types.Minute, 0.01)
 	approx(t, "recent after 20 short", rec.GetTenantIPTimer(fr, 1), 60*types.Minute, 0.02)
 	short(40)
+	scores("after 60 x 10-min holds:")
 	approx(t, "lifetime after 60 short", life.GetTenantIPTimer(fl, 1), 10*types.Hour+26*types.Minute, 0.01)
 	approx(t, "recent after 60 short", rec.GetTenantIPTimer(fr, 1), 10*types.Minute, 0.01)
 }

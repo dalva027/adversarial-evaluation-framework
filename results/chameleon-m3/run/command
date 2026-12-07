@@ -1,0 +1,1 @@
+repexp -grid m3 -tenants 120000 -seeds 5 -segrec 0.8:rel,0.5:alloc -workers 46 -dryrun=false -out /home/cc/run/results

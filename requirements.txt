@@ -1,0 +1,7 @@
+# Python dependencies for the analysis and figures (the simulator itself is Go; see go.mod).
+# Tested with Python 3.12 and matplotlib 3.6.3 (Chameleon node) and 3.11.2 (desktop).
+matplotlib>=3.6.3
+# eval/figs.py and results/plot_reputation.py
+numpy>=1.26
+# results/make_report.py only
+pypdf>=4.0

@@ -1,0 +1,24 @@
+segmented_multiplier
+segmentedLCYieldVariation 39.64587394411956
+segmentedIPYieldVariation 24.813189895226063
+mtadv_LC_vs_RA
+mtadv_LC_vs_TC
+stadv_lc_vs_time
+benign_free_duration_cdf_all
+benign_lc_vs_time
+benign_LC_vs_RA
+benign_allocation_duration_cdf
+fourier
+latex_stats
+\newcommand{\bestsynmtadvsegmentednewLatentConfsImprovementOvertagged}{\SI{69.2}{\%}}
+\newcommand{\bestsynmtadvsegmentednewLatentConfsImprovementOverrandom}{\SI{83.5}{\%}}
+\newcommand{\bestsynmtadvtaggednewLatentConfsImprovementOverrandom}{\SI{46.6}{\%}}
+\newcommand{\bestsynmtadvsegmentedtotalUniquesImprovementOvertagged}{\SI{42.4}{\%}}
+\newcommand{\bestsynmtadvsegmentedtotalUniquesImprovementOverrandom}{\SI{54.3}{\%}}
+\newcommand{\bestsynmtadvtaggedtotalUniquesImprovementOverrandom}{\SI{20.6}{\%}}
+\newcommand{\bestborgmtadvsegmentednewLatentConfsImprovementOvertagged}{\SI{85.4}{\%}}
+\newcommand{\bestborgmtadvsegmentednewLatentConfsImprovementOverrandom}{\SI{88.0}{\%}}
+\newcommand{\bestborgmtadvtaggednewLatentConfsImprovementOverrandom}{\SI{18.1}{\%}}
+\newcommand{\bestborgmtadvsegmentedtotalUniquesImprovementOvertagged}{\SI{22.3}{\%}}
+\newcommand{\bestborgmtadvsegmentedtotalUniquesImprovementOverrandom}{\SI{34.3}{\%}}
+\newcommand{\bestborgmtadvtaggedtotalUniquesImprovementOverrandom}{\SI{15.4}{\%}}

@@ -11,3 +11,9 @@ __pycache__
 
 # Borg trace: Git LFS object from the upstream EIPSim artifact, not shipped here (see README)
 eval/borg_collections_normalized.csv.zst
+
+# Original Chameleon download: contains account identifiers. The redacted copy is results/chameleon-m3/
+/results/chameleon/
+
+# Demo output
+/demo/

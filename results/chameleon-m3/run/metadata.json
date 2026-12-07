@@ -1,0 +1,33 @@
+{
+  "project": "CSCI 5306 M3: adversarial evaluation of reputation-based IP allocation (built on EIPSim, NDSS 2025)",
+  "chameleon": {
+    "site": "CHI@UC",
+    "node_type": "compute_cascadelake_r",
+    "image": "CC-Ubuntu24.04",
+    "lease_id": "REDACTED-UUID",
+    "lease_name": "REDACTED-USER-eipsim-m3",
+    "server_id": "REDACTED-UUID",
+    "python_chi": "1.2.11"
+  },
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) Gold 6240R CPU @ 2.40GHz",
+    "sockets": "2",
+    "threads": 96,
+    "memory_gb": 187
+  },
+  "software": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.8.0-151-generic",
+    "go": "go version go1.23.4 linux/amd64",
+    "python3": "Python 3.12.3"
+  },
+  "code": {
+    "repo_url": "https://github.com/dalva027/adversarial-evaluation-framework",
+    "commit": "5bc3cf86917586b74a2c2b99836ab419389dd804"
+  },
+  "grid": {
+    "args": "-grid m3 -tenants 120000 -seeds 5 -segrec 0.8:rel,0.5:alloc -workers 46",
+    "jobs": 330,
+    "parallel": 46
+  }
+}
